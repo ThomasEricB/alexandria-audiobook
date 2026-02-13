@@ -351,8 +351,13 @@ def main():
         print(f"Error: Input file not found: {input_file_path}")
         sys.exit(1)
 
-    with open(input_file_path, 'r', encoding='utf-8') as f:
-        book_content = f.read()
+    # Try UTF-8 first, fall back to Latin-1 for non-UTF-8 encoded texts
+    try:
+        with open(input_file_path, 'r', encoding='utf-8') as f:
+            book_content = f.read()
+    except UnicodeDecodeError:
+        with open(input_file_path, 'r', encoding='latin-1') as f:
+            book_content = f.read()
 
     # Fix encoding artifacts
     book_content = fix_mojibake(book_content)
